@@ -146,7 +146,7 @@ class ProdukController extends Controller
             'gambar_produk.max'
             => 'Ukuran maksimal gambar produk adalah 5 MB.',
         ]);
-        $$pathGambarBaru = null;
+        $pathGambarBaru = null;
         try {
             if ($request->hasFile('gambar_produk')) {
                 $pathGambarBaru = $this->gambarService->simpanDanOptimasi(
