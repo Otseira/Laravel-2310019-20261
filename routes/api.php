@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\BarangMasukController;
 use App\Http\Controllers\Api\PelangganController;
 use App\Http\Controllers\Api\ProfileController;
 use App\Http\Controllers\Api\ProdukController;
@@ -41,6 +42,13 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/supplier/{supplier}', [SupplierController::class, 'show']);
     Route::put('/supplier/{supplier}', [SupplierController::class, 'update']);
     Route::delete('/supplier/{supplier}', [SupplierController::class, 'destroy']);
+
+    // Transaksi Barang Masuk (Header - Detail + DB Transaction)
+    Route::get('/barang-masuk/referensi', [BarangMasukController::class, 'referensi']);
+    Route::get('/barang-masuk', [BarangMasukController::class, 'index']);
+    Route::post('/barang-masuk', [BarangMasukController::class, 'store']);
+    Route::get('/barang-masuk/{barangMasuk}', [BarangMasukController::class, 'show']);
+    Route::delete('/barang-masuk/{barangMasuk}', [BarangMasukController::class, 'destroy']);
 
     Route::post('/logout', [AuthController::class, 'logout']);
 });
