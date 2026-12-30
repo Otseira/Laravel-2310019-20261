@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\BarangKeluarController;
 use App\Http\Controllers\Api\BarangMasukController;
 use App\Http\Controllers\Api\PelangganController;
 use App\Http\Controllers\Api\ProfileController;
@@ -50,6 +51,16 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/barang-masuk/{barangMasuk}', [BarangMasukController::class, 'show']);
     Route::put('/barang-masuk/{barangMasuk}', [BarangMasukController::class, 'update']);
     Route::delete('/barang-masuk/{barangMasuk}', [BarangMasukController::class, 'destroy']);
+
+    // Transaksi Barang Keluar / Kasir (Header - Detail + Edit + Laba + Barcode)
+    Route::get('/barang-keluar/referensi', [BarangKeluarController::class, 'referensi']);
+    Route::get('/barang-keluar/cari-barcode/{kode}', [BarangKeluarController::class, 'cariBarcode'])
+        ->where('kode', '.*');
+    Route::get('/barang-keluar', [BarangKeluarController::class, 'index']);
+    Route::post('/barang-keluar', [BarangKeluarController::class, 'store']);
+    Route::get('/barang-keluar/{barangKeluar}', [BarangKeluarController::class, 'show']);
+    Route::put('/barang-keluar/{barangKeluar}', [BarangKeluarController::class, 'update']);
+    Route::delete('/barang-keluar/{barangKeluar}', [BarangKeluarController::class, 'destroy']);
 
     Route::post('/logout', [AuthController::class, 'logout']);
 });
