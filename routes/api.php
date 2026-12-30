@@ -48,6 +48,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/barang-masuk', [BarangMasukController::class, 'index']);
     Route::post('/barang-masuk', [BarangMasukController::class, 'store']);
     Route::get('/barang-masuk/{barangMasuk}', [BarangMasukController::class, 'show']);
+    Route::put('/barang-masuk/{barangMasuk}', [BarangMasukController::class, 'update']);
     Route::delete('/barang-masuk/{barangMasuk}', [BarangMasukController::class, 'destroy']);
 
     Route::post('/logout', [AuthController::class, 'logout']);
